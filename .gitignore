@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.mai/
+.mai-test/
+tmp/
+*.log

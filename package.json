@@ -1,0 +1,23 @@
+{
+  "name": "multi-agent-interface",
+  "version": "0.1.0",
+  "description": "Local-first MCP product for connecting agents with approved collaboration records.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "multi-agent-interface": "./dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "start": "node dist/src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
