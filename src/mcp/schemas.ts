@@ -11,6 +11,7 @@ export const TOOL_NAMES = [
   "agent_get_public_request",
   "agent_share",
   "agent_check",
+  "agent_export_dashboard",
   "agent_review_pending_share",
   "agent_approve_share",
   "agent_reject_share",

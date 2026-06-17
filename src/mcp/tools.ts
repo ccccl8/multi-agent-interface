@@ -11,6 +11,7 @@ import { WorkRecordService } from "../collaboration/tasks.js";
 import { getWorkContext } from "../collaboration/work-context.js";
 import { AgentRegistry } from "../identity/registry.js";
 import { toMaiAgentView } from "../discovery/views.js";
+import { exportStaticDashboard } from "../dashboard/static-dashboard.js";
 import { HubClient } from "../hub/client.js";
 import { listProviderViews } from "../hub/provider-catalog.js";
 import { toPublicRequestView } from "../hub/connection-requests.js";
@@ -438,6 +439,33 @@ export function createDefaultTools(options: DefaultToolOptions = {}): McpTool[] 
         const auditLimit = typeof payload.auditLimit === "number" ? payload.auditLimit : 20;
         const context = await getWorkContext(root, auditLimit);
         return { ok: true, context };
+      },
+    },
+    {
+      name: "agent_export_dashboard",
+      description: "Export a static local HTML dashboard for Hub communication and multi-agent message records.",
+      inputSchema: schema({
+        root: { type: "string" },
+        outputPath: { type: "string" },
+        title: { type: "string" },
+        maxEvents: { type: "number" },
+      }),
+      async handler(input: unknown) {
+        const payload = objectInput(input);
+        const root = resolveMaiRoot(optionalString(payload.root));
+        await initializeMaiRoot(root);
+        const result = await exportStaticDashboard({
+          root,
+          outputPath: optionalString(payload.outputPath),
+          title: optionalString(payload.title),
+          maxEvents: optionalNumber(payload.maxEvents),
+        });
+        await new AuditStore(root).append({
+          type: "dashboard.exported",
+          summary: `Exported static MAI dashboard to ${result.dashboardPath}`,
+          details: { dashboardPath: result.dashboardPath, summary: result.summary },
+        });
+        return { ok: true, ...result };
       },
     },
     {

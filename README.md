@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/MAI.png" alt="Multi-Agent Interface logo" width="180">
+</p>
+
 # Multi-Agent Interface
 
 `multi-agent-interface` is a local-first MCP server for connecting agents through approved collaboration records.
